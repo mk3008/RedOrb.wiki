@@ -164,25 +164,25 @@ using RedOrb.Attributes;
 [DbIndex(true, nameof(Url))]
 public partial class Blog
 {
-	[DbColumn("serial8", IsAutoNumber = true, IsPrimaryKey = true)]
-	public int? BlogId { get; set; }
-	[DbColumn("text")]
-	public string Url { get; set; } = string.Empty;
+    [DbColumn("serial8", IsAutoNumber = true, IsPrimaryKey = true)]
+    public int? BlogId { get; set; }
+    [DbColumn("text")]
+    public string Url { get; set; } = string.Empty;
 
-	[DbChildren]
-	public IList<Post> Posts { get; }
+    [DbChildren]
+    public IList<Post> Posts { get; }
 }
 
 [DbTable("posts")]
 public partial class Post
 {
-	[DbColumn("serial8", IsAutoNumber = true, IsPrimaryKey = true)]
-	public int? PostId { get; set; }
-	[DbParentRelationColumn("bigint", nameof(Post.Blog.BlogId))]
-	public Blog Blog { get; set; } = null!;
-	[DbColumn("text")]
-	public string Title { get; set; } = string.Empty;
-	[DbColumn("text")]
-	public string Content { get; set; } = string.Empty;
+    [DbColumn("serial8", IsAutoNumber = true, IsPrimaryKey = true)]
+    public int? PostId { get; set; }
+    [DbParentRelationColumn("bigint", nameof(Post.Blog.BlogId))]
+    public Blog Blog { get; set; } = null!;
+    [DbColumn("text")]
+    public string Title { get; set; } = string.Empty;
+    [DbColumn("text")]
+    public string Content { get; set; } = string.Empty;
 }
 ```
