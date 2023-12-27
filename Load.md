@@ -174,3 +174,24 @@ FROM
     posts AS t0
     INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
 ```
+
+## CascadeReadRule(negative)
+This rule has a negative property, and if you set the negative property to True, it will act as a blacklist.
+
+```cs
+var rule = new CascadeReadRule();
+rule.CascadeRelationRules.Add(new() { FromType = typeof(Post), ToType = typeof(Blog) });
+rule.IsNegative = true;
+var posts = cn.Load<Post>(rule: rule);
+```
+
+```sql
+SELECT
+    t0.post_id AS t0PostId,
+    t0.title AS t0Title,
+    t0.content AS t0Content,
+    t1.blog_id AS t1BlogId
+FROM
+    posts AS t0
+    INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
+```
