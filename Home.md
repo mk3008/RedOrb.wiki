@@ -32,11 +32,15 @@ There are various reading methods. In addition to primary key searches, unique k
 
 https://github.com/mk3008/RedOrb/wiki/Load
 
-## 6. Save(Update)
+## 6. Fetch
+
+You can fill in child elements later.
+
+## 7. Save(Update)
 
 Let's edit the model and write it back to the database.
 
-## 7. Delete
+## 8. Delete
 
 Let's delete it from the database.
 
