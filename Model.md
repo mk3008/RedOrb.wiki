@@ -150,7 +150,49 @@ public class Blog
 }
 ```
 
+# Index
+Although not required, it is also possible to define an index using DbIndexAttribute. Please specify the property name you want to index.
 
+```cs
+[DbTable("blogs")]
+[DbIndex(true, nameof(Url))]
+public partial class Blog
+{
+    [DbColumn("text")]
+    public string Url { get; set; } = string.Empty;
+}
+```
+
+# Convert to definition class
+
+You can obtain a definition class by passing a type with various attributes to the Create method of the DefinitionBuilder class.Please register the table mapping definition in RedOrb using the ObjectRelationMapper.AddTypeHandler method.
+
+```cs
+using RedOrb.Attributes;
+var def = DefinitionBuilder.Create<Blog>();
+ObjectRelationMapper.AddTypeHandler(def);
+```
+
+NOTE: Please register only once in the application.
+
+## DDL
+DDL can be generated from definition classes. However, this function is called internally within the framework, so there is usually no need to call it.
+
+```cs
+var createTable = def.ToCreateTableCommandText();
+var createIndex = def.ToCreateIndexCommandTexts();
+```
+
+```sql
+create table if not exists blogs (
+    blog_id serial8 not null, 
+    url text not null, 
+    primary key(blog_id)
+)
+;
+create unique index if not exists i1_blogs on blogs (url)
+;
+```
 
 # Sample
 
@@ -165,7 +207,7 @@ using RedOrb.Attributes;
 public partial class Blog
 {
     [DbColumn("serial8", IsAutoNumber = true, IsPrimaryKey = true)]
-    public int? BlogId { get; set; }
+    public int BlogId { get; set; }
     [DbColumn("text")]
     public string Url { get; set; } = string.Empty;
 
@@ -177,7 +219,7 @@ public partial class Blog
 public partial class Post
 {
     [DbColumn("serial8", IsAutoNumber = true, IsPrimaryKey = true)]
-    public int? PostId { get; set; }
+    public int PostId { get; set; }
     [DbParentRelationColumn("bigint", nameof(Post.Blog.BlogId))]
     public Blog Blog { get; set; } = null!;
     [DbColumn("text")]
