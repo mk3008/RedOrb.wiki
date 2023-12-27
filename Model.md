@@ -143,7 +143,7 @@ It is difficult to write the above code without missing anything, so we recommen
 // use PropertyBind
 [GeneratePropertyBind(nameof(Posts), nameof(Post.Blog))]
 [DbTable("blogs")]
-public class Blog
+public partial class Blog
 {
     [DbChildren]
     public IList<Post> Posts { get; }
