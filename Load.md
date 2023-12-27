@@ -195,3 +195,22 @@ FROM
     posts AS t0
     INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
 ```
+
+## Custom rules
+
+You can perform arbitrary control by creating your own class that implements ICascadeReadRule.
+
+```cs
+public interface ICascadeReadRule
+{
+    bool DoCascade(Type from, Type to);
+}
+
+public class FullCascadeReadRule : ICascadeReadRule
+{
+    public bool DoCascade(Type from, Type to)
+    {
+        return true;
+    }
+}
+```
