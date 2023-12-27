@@ -104,3 +104,51 @@ WHERE
 ```
 
 NOTE: The type of variable "sql" is Carbunql.SelectQuery class. Please refer to the [Carbunql](https://github.com/mk3008/Carbunql) page for SQL processing using the same class.
+
+# Cascade
+
+A table join in which the number of rows does not change even after the join is called a "cascade."
+
+If no conditions are specified, all tables will be cascaded.
+
+If you want to limit cascading, you must include rules in your search criteria.
+
+## default
+If the rule is omitted, all tables will be joined.
+
+```cs
+var posts = cn.Load<Post>();
+```
+
+```sql
+SELECT
+    t0.post_id AS t0PostId,
+    t0.title AS t0Title,
+    t0.content AS t0Content,
+    t1.blog_id AS t1BlogId,
+    t1.url AS t1Url
+FROM
+    posts AS t0
+    INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
+```
+
+## NoCascadeReadRule
+
+If you don't want cascading at all, specify NoCascadeReadRule.
+
+```cs
+var posts = cn.Load<Post>(rule: new NoCascadeReadRule());
+```
+
+```sql
+SELECT
+    t0.post_id AS t0PostId,
+    t0.title AS t0Title,
+    t0.content AS t0Content,
+    t1.blog_id AS t1BlogId
+FROM
+    posts AS t0
+    INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
+```
+
+NOTE: There is a join with the blogs table, but we are only joining to learn the blog_id column that exists in the post table. Note that blog.url, which is unrelated to the post table, is not loaded. Please note that this specification is subject to change.
