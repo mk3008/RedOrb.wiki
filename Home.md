@@ -18,6 +18,8 @@ https://github.com/mk3008/RedOrb/wiki/Configuration
 
 RedOrb can issue create table queries.
 
+https://github.com/mk3008/RedOrb/wiki/CreateTable
+
 ## 4. Save(Insert)
 
 Let's register a model in the database using RedOrb.
