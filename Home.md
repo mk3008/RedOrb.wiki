@@ -24,7 +24,7 @@ https://github.com/mk3008/RedOrb/wiki/CreateTable
 
 Let's register a model in the database using RedOrb.
 
-## 5. Load
+## 5. Load, Cascade rule
 
 Let's read the model registered in the database.
 
