@@ -2,6 +2,14 @@ Welcome to the RedOrb wiki!
 
 # Tutorial
 
+## 0. Install
+
+It can be installed from [Nuget](https://www.nuget.org/packages/RedOrb/).
+
+```
+PM> NuGet\Install-Package RedOrb
+```
+
 ## 1. Modeling
 
 The model is almost identical to the table. First, let's define the model.
