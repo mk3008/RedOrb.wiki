@@ -39,7 +39,7 @@ The constraints of the Load method are as follows
 Use the model class for the search condition argument. Instantiate the model class and assign the value you want to search to the primary key property. That alone will be searched.
 
 ```cs
-var blog = cn.Load(new Blog() { BlogId = 1 });
+var blog = cn.Load(new Blog() { BlogId= 1 });
 ```
 
 ```sql
@@ -47,18 +47,33 @@ var blog = cn.Load(new Blog() { BlogId = 1 });
   key0 = 1
 */
 SELECT
-    t0.post_id AS t0PostId,
-    t0.title AS t0Title,
-    t0.content AS t0Content,
-    t1.blog_id AS t1BlogId,
-    t1.url AS t1Url
+    t0.blog_id AS t0BlogId,
+    t0.url AS t0Url
 FROM
-    posts AS t0
-    INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
+    blogs AS t0
 WHERE
-    t0.blog_id = :key0
+    t0.blog_id= :key0
 ```
 
 NOTE: The instances used in the search conditions and the instances output as search results are **not the same**.
 
+# Unique key search
 
+It is almost the same as primary key search.
+
+```cs
+var blog = cn.Load(new Blog() { Url = "test" });
+```
+
+```sql
+/*
+  key0 = 'test'
+*/
+SELECT
+    t0.blog_id AS t0BlogId,
+    t0.url AS t0Url
+FROM
+    blogs AS t0
+WHERE
+    t0.url = :key0
+```
