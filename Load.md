@@ -152,3 +152,25 @@ FROM
 ```
 
 NOTE: There is a join with the blogs table, but we are only joining to learn the blog_id column that exists in the post table. Note that blog.url, which is unrelated to the post table, is not loaded. Please note that this specification is subject to change.
+
+## CascadeReadRule
+
+If you want to specify classes that allow binding and disable all other bindings, use the CascadeReadRule class.
+
+```cs
+var rule = new CascadeReadRule();
+rule.CascadeRelationRules.Add(new() { FromType = typeof(Post), ToType = typeof(Blog) });
+var posts = cn.Load<Post>(rule: rule);
+```
+
+```sql
+SELECT
+    t0.post_id AS t0PostId,
+    t0.title AS t0Title,
+    t0.content AS t0Content,
+    t1.blog_id AS t1BlogId,
+    t1.url AS t1Url
+FROM
+    posts AS t0
+    INNER JOIN blogs AS t1 ON t0.blog_id = t1.blog_id
+```
