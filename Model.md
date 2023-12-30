@@ -116,7 +116,7 @@ Using ObservableCollection, it can be expressed as follows.
 public class Blog
 {
     [DbChildren]
-    public ObservableCollection<Post> Posts { get; } = new();
+    public DirtyCheckableCollection<Post> Posts { get; } = new();
 
     public Blog()
     {
@@ -146,7 +146,7 @@ It is difficult to write the above code without missing anything, so we recommen
 public partial class Blog
 {
     [DbChildren]
-    public IList<Post> Posts { get; }
+    public DirtyCheckableCollection<Post> Posts { get; }
 }
 ```
 
@@ -212,7 +212,7 @@ public partial class Blog
     public string Url { get; set; } = string.Empty;
 
     [DbChildren]
-    public IList<Post> Posts { get; }
+    public DirtyCheckableCollection<Post> Posts { get; }
 }
 
 [DbTable("posts")]
